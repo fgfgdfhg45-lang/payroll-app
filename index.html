@@ -1004,21 +1004,104 @@ async function loadSettings(){
   }catch(e){}
 }
 async function saveSettings(){
-  await storeSet('settings', JSON.stringify(settings));
+  return await storeSet('settings', JSON.stringify(settings));
 }
+// ===== التوقيت حسب التاريخ =====
+// كل يوم بيتحسب بالتوقيت اللي كان شغال وقتها، مش بالتوقيت الحالي.
+// seasonLog = تواريخ تغيير التوقيت. أي يوم قبل أول تاريخ بيتحسب صيفي.
+const FIRST_WINTER_START = '2026-11-01';
+function seasonLog(){
+  const log = Array.isArray(settings.seasonLog) ? settings.seasonLog
+    : (settings.season === 'winter' ? [{ from: FIRST_WINTER_START, season: 'winter' }] : []);
+  return log.slice().sort((a, b) => a.from.localeCompare(b.from));
+}
+function seasonForDate(dateKey){
+  let season = 'summer';
+  for(const e of seasonLog()){ if(e.from <= dateKey) season = e.season; }
+  return season;
+}
+function seasonName(season){ return season === 'winter' ? 'شتوي (8ص - 5م)' : 'صيفي (9ص - 6م)'; }
+function seasonHintForMonth(offset){
+  const base = targetMonthBase(offset), month = base.getFullYear() + '-' + pad2(base.getMonth()+1);
+  const first = month + '-01', last = month + '-' + pad2(new Date(base.getFullYear(), base.getMonth()+1, 0).getDate());
+  const describe = x => x === 'winter' ? 'شتوي — دخول 8ص، انصراف 5م (الخميس 3م)' : 'صيفي — دخول 9ص، انصراف 6م (الخميس 4م)';
+  let text = describe(seasonForDate(first)), prev = seasonForDate(first);
+  seasonLog().forEach(e => {
+    if(e.from > first && e.from <= last && e.season !== prev){ text += '، ومن ' + fmtDateShort(e.from) + ': ' + describe(e.season); prev = e.season; }
+  });
+  return text;
+}
+
+function openSeasonPanel(){
+  let log = seasonLog().map(e => ({ ...e }));
+  const ov = document.createElement('div');
+  ov.id = 'seasonOverlay';
+  ov.className = 'ov';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(13,23,64,.6);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px';
+  const box = document.createElement('div');
+  box.style.cssText = 'background:#fff;border-radius:14px;padding:20px;max-width:460px;width:100%;max-height:85vh;overflow:auto';
+  ov.appendChild(box);
+  const options = sel => ['winter','summer'].map(v => '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + seasonName(v) + '</option>').join('');
+  const field = 'padding:7px;font-family:inherit;font-size:13px;border:1.5px solid var(--line);border-radius:8px;';
+  const draw = () => {
+    box.innerHTML = '<h3 style="margin:0 0 6px;color:var(--navy)">' + uiIcon('timer') + ' التوقيت الصيفي والشتوي</h3>' +
+      '<div class="hint" style="margin-bottom:12px">كل يوم بيتحسب بالتوقيت اللي كان شغال في تاريخه. أي يوم قبل أول تاريخ هنا بيتحسب <b>صيفي</b>.</div>' +
+      (log.length ? log.map((e, i) => '<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span style="font-size:13px">من يوم</span>' +
+        '<input type="date" data-i="' + i + '" data-f="from" value="' + e.from + '" style="' + field + '">' +
+        '<select data-i="' + i + '" data-f="season" style="' + field + '">' + options(e.season) + '</select>' +
+        '<button type="button" class="att-nav-btn" data-act="del" data-i="' + i + '" title="مسح">' + uiIcon('trash') + '</button></div>').join('')
+        : '<div class="ql-empty" style="margin-bottom:8px">مفيش أي تغيير مسجل، كل الأيام صيفي.</div>') +
+      '<button type="button" class="att-nav-btn" data-act="add">+ تغيير توقيت جديد</button>' +
+      '<div style="display:flex;gap:8px;margin-top:16px"><button type="button" class="att-apply-btn" data-act="save" style="margin:0">حفظ</button>' +
+      '<button type="button" class="att-nav-btn" data-act="cancel">إلغاء</button></div>';
+  };
+  draw();
+  ov.addEventListener('change', (e) => {
+    const f = e.target.dataset.f;
+    if(f) log[Number(e.target.dataset.i)][f] = e.target.value;
+  });
+  ov.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-act]'), act = btn && btn.dataset.act;
+    if(e.target === ov || act === 'cancel'){ ov.remove(); return; }
+    if(act === 'del'){ log.splice(Number(btn.dataset.i), 1); draw(); }
+    if(act === 'add'){
+      const last = log.length ? log[log.length - 1].season : 'summer';
+      log.push({ from: todayKey(), season: last === 'winter' ? 'summer' : 'winter' });
+      draw();
+    }
+    if(act === 'save'){
+      if(log.some(x => !x.from)){ alert('فيه تغيير من غير تاريخ.'); return; }
+      if(new Set(log.map(x => x.from)).size !== log.length){ alert('فيه تاريخ متكرر مرتين.'); return; }
+      const before = { ...settings };
+      settings.seasonLog = log.slice().sort((a, b) => a.from.localeCompare(b.from));
+      settings.season = seasonForDate(todayKey());
+      btn.disabled = true;
+      if(!(await saveSettings())){
+        settings = before; btn.disabled = false;
+        alert('تعذر الحفظ. راجع الاتصال وحاول تاني.');
+        return;
+      }
+      ov.remove();
+      renderAll();
+      alert('تم حفظ التوقيت.\nلو فيه كشف اتبعت للعمال بحضور غلط، ابعته تاني من الأرشيف عشان يتحدث عندهم.');
+    }
+  });
+  document.body.appendChild(ov);
+}
+
 function officialHours(){
-  return settings.season === 'winter' ? { start:'08:00', end:'17:00' } : { start:'09:00', end:'18:00' };
+  return seasonForDate(todayKey()) === 'winter' ? { start:'08:00', end:'17:00' } : { start:'09:00', end:'18:00' };
 }
-// يوم الخميس عندهم يوم مختصر (نهاية شغل أبكر من باقي الأسبوع)
 function officialHoursForDate(dateKey){
   const d = new Date(dateKey + 'T00:00:00');
   const dow = d.getDay(); // 4 = الخميس
-  const start = settings.season === 'winter' ? '08:00' : '09:00';
+  const winter = seasonForDate(dateKey) === 'winter';
+  const start = winter ? '08:00' : '09:00';
   let end;
   if(dow === 4){
-    end = settings.season === 'winter' ? '15:00' : '16:00';
+    end = winter ? '15:00' : '16:00';
   } else {
-    end = settings.season === 'winter' ? '17:00' : '18:00';
+    end = winter ? '17:00' : '18:00';
   }
   return { start, end, isThursday: dow === 4 };
 }
@@ -1372,7 +1455,7 @@ function renderQuickLog(){
   const panel = $('#quickLogPanel');
   if(!panel) return;
   const hrs = officialHours();
-  const seasonLabel = settings.season === 'winter' ? 'شتوي (8ص - 5م)' : 'صيفي (9ص - 6م)';
+  const seasonLabel = seasonName(seasonForDate(todayKey()));
   let rowsHtml = '';
   if(workers.length === 0){
     rowsHtml = `<div class="ql-empty">مفيش عمال لسه</div>`;
@@ -1405,13 +1488,7 @@ function renderQuickLog(){
   });
   const seasonBtn = $('#seasonToggleBtn');
   if(seasonBtn){
-    seasonBtn.onclick = async () => {
-      settings.season = settings.season === 'winter' ? 'summer' : 'winter';
-      await saveSettings();
-      renderQuickLog();
-      const w = workers.find(x => x.id === activeId);
-      if(w) updateComputedOnly(w);
-    };
+    seasonBtn.onclick = openSeasonPanel;
   }
 }
 
@@ -1540,8 +1617,8 @@ function renderAttendanceTable(w){
       <button type="button" class="att-nav-btn" id="attNextMonthBtn" ${attMonthOffset >= 0 ? 'disabled' : ''}>الشهر التالي ${uiIcon('left')}</button>
     </div>
     <div class="hint" style="margin-bottom:10px;">
-      التوقيت الرسمي الحالي: ${settings.season === 'winter' ? 'شتوي — دخول 8ص، انصراف 5م' : 'صيفي — دخول 9ص، انصراف 6م'} (يوم الخميس ${uiIcon('clock')} مختصر: انصراف ${settings.season === 'winter' ? '3م' : '4م'}) — سماحية تأخير 15 دقيقة.
-      تقدر تغيّر التوقيت من لوحة "تسجيل سريع" في القائمة الجانبية.<br>
+      التوقيت الرسمي للشهر ده: ${seasonHintForMonth(attMonthOffset)} — سماحية تأخير 15 دقيقة.
+      تقدر تغيّر التوقيت من زرار التوقيت في لوحة "تسجيل سريع" في القائمة الجانبية.<br>
       عمود "الحالة اليدوية": لو مسجّلتش حضور/انصراف لعامل والبرنامج حطّه غياب غلط، اختار "حاضر (يدوي)" وهيتشال الغياب فوراً — وبالعكس لو عايز تحط غياب بإيدك اختار "غياب (يدوي)".<br>
       ${uiIcon('sun')} يوم الجمعة "راحة أسبوعية" تلقائية (مش إجازة رسمية بأجر) — مش بتتحسب غياب ولا تأخير ومش بتضيف فلوس زيادة. لو العامل اشتغل فعلاً يوم جمعة، سجّل له حضور/انصراف عادي وكل وقت شغله هيتحسب "إضافي" بالكامل من غير أي حساب تأخير.<br>
       ${uiIcon('moon')} عمود "خصم يدوي (ساعة)": لو العامل شغال وردية مختلفة عن الرسمية (مثلاً مسائي أو سهر)، البرنامج ممكن يحسبله تأخير غلط لأنه بيقارن بالدوام الرسمي بس. اكتب هنا بنفسك عدد ساعات الخصم الصح (أو 0 لو مفيش خصم خالص)، وهيتجاهل الحساب التلقائي للتأخير/المغادرة المبكرة ليوم ده بس. سيب الخانة فاضية عشان يرجع للحساب التلقائي تاني.

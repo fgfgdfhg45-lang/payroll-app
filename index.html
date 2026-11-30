@@ -626,15 +626,143 @@
     margin-inline-start:8px;
   }
   .logout-btn:hover{background:rgba(255,255,255,0.1);}
+  /* ===== شكل محدث: أيقونات وحركة ===== */
+  body,button,input,select,textarea{font-family:'Cairo','Tahoma','Segoe UI',sans-serif;}
+  body{line-height:1.55;}
+  .ui-ic{width:1.2em;height:1.2em;vertical-align:-0.24em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex-shrink:0;}
+
+  header{position:relative;box-shadow:0 6px 24px rgba(13,23,64,.22);}
+  header::after{content:'';position:absolute;inset-inline:0;bottom:-4px;height:4px;background:linear-gradient(90deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:250% 100%;animation:shine 5s linear infinite;}
+  .brand img{animation:logoIn .8s cubic-bezier(.2,.9,.3,1.4) backwards;transition:transform .5s ease;}
+  .brand img:hover{transform:rotate(360deg);}
+  .topbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .topbtns{gap:6px;}
+  .topbtns button{margin:0;padding:7px 10px;font-size:12.5px;}
+  @media screen and (min-width:701px){
+    .topbtns .logout-btn{font-size:0;padding:9px 11px;line-height:0;}
+    .topbtns .logout-btn .ui-ic{width:17px;height:17px;margin:0;}
+  }
+  .topbtns button,.cards-toolbar button,.att-apply-btn,.add-worker,#googleSignInBtn{position:relative;overflow:hidden;}
+  .topbtns button .ui-ic{margin-inline-end:3px;transition:transform .25s ease;}
+  .topbtns button:hover .ui-ic{transform:scale(1.22) rotate(-8deg);}
+  button{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease;}
+  button:active:not(:disabled){transform:scale(.96);}
+  .topbtns button:not(.secondary):hover,.att-apply-btn:hover:not(:disabled),.cards-toolbar button:hover{box-shadow:0 6px 16px rgba(13,23,64,.22);}
+  .ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none;}
+  button.busy{opacity:.85;cursor:wait;}
+  button.busy::after{content:'';display:inline-block;width:13px;height:13px;margin-inline-start:7px;vertical-align:-2px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite;}
+
+  main{max-width:1000px;margin-inline:auto;width:100%;min-width:0;}
+  #formScreen{max-width:760px;margin-inline:auto;}
+  .card{transition:box-shadow .25s ease,border-color .25s ease;}
+  .card:focus-within{border-color:#c5cbe6;box-shadow:0 10px 28px rgba(22,35,92,.10);}
+  input,select{transition:border-color .2s ease,box-shadow .2s ease;}
+  input:focus,select:focus{outline:none;box-shadow:0 0 0 3px rgba(243,148,30,.25);}
+  .worker-item{transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease;}
+  .worker-item:hover{transform:translateX(-4px);}
+  .worker-item.active{box-shadow:0 6px 16px rgba(22,35,92,.28);border-inline-start:4px solid var(--orange);}
+  .badge-new{display:inline-block;background:var(--orange);color:#1c1300;font-size:9.5px;font-weight:bold;border-radius:20px;padding:0 7px;animation:pulse 1.6s ease-in-out infinite;}
+  .total-box{box-shadow:0 10px 26px rgba(13,23,64,.25);}
+  .total-box b{display:inline-block;}
+  .total-box b.bump{animation:bump .5s ease;}
+  .att-table-wrap{overflow:auto;}
+  table.att-table th{z-index:1;}
+  table.att-table tbody tr{transition:background-color .15s ease;}
+  table.att-table tbody tr:hover{background:#f3f5fc;}
+  .pay-card{line-height:1.45;transition:transform .2s ease,box-shadow .2s ease;}
+  .pay-card:not(.empty-slot):hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,35,92,.14);}
+  .archive-box{animation:rise .45s ease backwards;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;}
+  .archive-box:nth-child(2){animation-delay:.07s;} .archive-box:nth-child(3){animation-delay:.14s;} .archive-box:nth-child(n+4){animation-delay:.21s;}
+  .archive-box:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(22,35,92,.14);}
+  .archive-box .ic{color:var(--orange);}
+  .archive-box .ic .ui-ic{width:38px;height:38px;stroke-width:1.6;}
+  .arc-send{font-family:inherit;}
+  .ov{animation:fade .2s ease backwards;backdrop-filter:blur(3px);}
+  .ov>div{animation:pop .3s cubic-bezier(.2,.9,.3,1.3) backwards;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+
+  .anim-in{animation:fade .35s ease backwards;}
+  .anim-in .card,.anim-in .carry-report-page,.anim-in .grand-total,.anim-in .archive-current-banner{animation:rise .5s ease backwards;}
+  .anim-in .card:nth-of-type(2){animation-delay:.07s;} .anim-in .card:nth-of-type(3){animation-delay:.14s;} .anim-in .card:nth-of-type(4){animation-delay:.21s;} .anim-in .card:nth-of-type(n+5){animation-delay:.28s;}
+  .anim-in .pay-card{animation:rise .45s ease backwards;}
+  .anim-in .pay-card:nth-child(2){animation-delay:.06s;} .anim-in .pay-card:nth-child(3){animation-delay:.12s;} .anim-in .pay-card:nth-child(4){animation-delay:.18s;} .anim-in .pay-card:nth-child(5){animation-delay:.24s;} .anim-in .pay-card:nth-child(6){animation-delay:.3s;}
+
+  #authGate .ag-box{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) backwards;backdrop-filter:blur(6px);}
+  #agLogo{width:96px;height:96px;border-radius:50%;background:#fff;padding:3px;margin-bottom:14px;animation:glow 2.4s ease-in-out infinite;}
+
+  @keyframes fade{from{opacity:0;}}
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}}
+  @keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px);}}
+  @keyframes logoIn{from{opacity:0;transform:scale(.4) rotate(-180deg);}}
+  @keyframes shine{from{background-position:150% 0;}to{background-position:-100% 0;}}
+  @keyframes ripple{to{transform:scale(1);opacity:0;}}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes bump{40%{transform:scale(1.18);}}
+  @keyframes pulse{50%{opacity:.55;}}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(243,148,30,.55);}50%{box-shadow:0 0 0 14px rgba(243,148,30,0);}}
+
+  @media screen and (max-width:700px){
+    .carry-report-page{overflow-x:auto;padding:16px;}
+    .carry-report-screen,#archiveDetailView{min-width:0;}
+    .carry-report-page .cr-add-row select{max-width:100%;min-width:0;}
+    header{padding:12px 16px;}
+    .topbtns{display:grid;grid-template-columns:1fr 1fr;width:100%;}
+    .topbtns button{font-size:12px;padding:8px 6px;}
+    main{padding:16px;}
+    .cards-toolbar{flex-wrap:wrap;gap:10px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+  }
+  @media print{
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+    header::after,.ripple,.ov{display:none !important;}
+    .pay-card,.card,.carry-report-page{transform:none !important;box-shadow:none !important;}
+  }
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M9 11h6M9 15h6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v5h7V3M7 21v-7h10v7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 10v4M9 2h6M18.5 6.5 20 5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-apply" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17.5v.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M13 5l7 7-7 7" transform="rotate(180 12.5 12)"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a7 7 0 0 1 4 6"/></symbol>
+</svg>
 
 <div id="authGate">
   <div class="ag-box">
+    <img id="agLogo" alt="">
     <h2>شركة الشافعي ستيل</h2>
     <p>كشف قبض العمال — الدخول مقصور على حساب الشركة الرسمي فقط</p>
     <button id="googleSignInBtn">
@@ -653,19 +781,22 @@
     <div class="brand-text">
       <h1>شركة الشافعي ستيل للصناعات الهندسية</h1>
       <div class="sub" id="monthLabel">جاري التحميل...</div>
+      <label class="no-print" style="display:block;margin-top:6px;font-size:13px;font-weight:bold;color:#fff;">شهر القبض:
+        <select id="payMonthSelect" style="font-family:inherit;font-size:13px;padding:3px 8px;border-radius:6px;border:1px solid var(--orange);background:#fff;color:#16235c;"></select>
+      </label>
     </div>
   </div>
   <div class="topbtns">
-    <button class="secondary" id="backBtn" style="display:none;">⟵ رجوع للعمال</button>
-    <button class="secondary" id="archiveBtn">📁 الأرشيف</button>
-    <button class="secondary" id="carryReportBtn">📋 كشف الترحيلات</button>
-    <button class="secondary" id="rolloverBtn">ترحيل الأرصدة للشهر الجديد</button>
-    <button class="secondary" id="sentBtn">🗑️ القبض المرسل</button>
-    <button class="secondary" id="backupBtn">💾 نسخة احتياطية</button>
-    <button class="secondary" id="accessLogBtn">🕓 سجل الدخول</button>
-    <button class="secondary" id="sendPayslipsBtn">📤 إرسال القبض للعمال</button>
-    <button id="updateBtn">تحديث القبض</button>
-    <button class="logout-btn" id="logoutBtn" title="تسجيل الخروج">⏻ خروج</button>
+    <button class="secondary" id="backBtn" style="display:none;"><svg class="ui-ic" aria-hidden="true"><use href="#i-back"/></svg> رجوع للعمال</button>
+    <button class="secondary" id="archiveBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-folder"/></svg> الأرشيف</button>
+    <button class="secondary" id="carryReportBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-clipboard"/></svg> كشف الترحيلات</button>
+    <button class="secondary" id="rolloverBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-forward"/></svg> ترحيل الأرصدة للشهر الجديد</button>
+    <button class="secondary" id="sentBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-trash"/></svg> القبض المرسل</button>
+    <button class="secondary" id="backupBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-save"/></svg> نسخة احتياطية</button>
+    <button class="secondary" id="accessLogBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-clock"/></svg> سجل الدخول</button>
+    <button class="secondary" id="sendPayslipsBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-send"/></svg> إرسال القبض للعمال</button>
+    <button id="updateBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-refresh"/></svg> تحديث القبض</button>
+    <button class="logout-btn" id="logoutBtn" title="تسجيل الخروج"><svg class="ui-ic" aria-hidden="true"><use href="#i-power"/></svg> خروج</button>
   </div>
 </header>
 
@@ -674,7 +805,7 @@
     <div id="quickLogPanel"></div>
     <h3>العمال</h3>
     <div id="workerList"></div>
-    <button class="add-worker" id="addWorkerBtn">+ إضافة عامل جديد</button>
+    <button class="add-worker" id="addWorkerBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-userplus"/></svg> إضافة عامل جديد</button>
   </nav>
 
   <main>
@@ -682,19 +813,19 @@
 
     <div class="cards-screen" id="cardsScreen">
       <div class="cards-toolbar">
-        <button class="ghost" id="closeCardsBtn">⟵ رجوع للتعديل</button>
+        <button class="ghost" id="closeCardsBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-back"/></svg> رجوع للتعديل</button>
         <div>
-          <button class="ghost" id="toggleTotalBtn">🙈 إخفاء الإجمالي</button>
-          <button onclick="window.print()">🖨️ طباعة الكروت</button>
+          <button class="ghost" id="toggleTotalBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-eyeoff"/></svg> إخفاء الإجمالي</button>
+          <button onclick="window.print()"><svg class="ui-ic" aria-hidden="true"><use href="#i-printer"/></svg> طباعة الكروت</button>
         </div>
       </div>
-      <div class="archive-current-banner">تم حفظ هذا الكشف تلقائياً في الأرشيف — تقدر ترجعله في أي وقت من زرار "📁 الأرشيف" حتى لو عملت تحديث أو ترحيل بعد كده.</div>
+      <div class="archive-current-banner" id="savedBanner">تم حفظ هذا الكشف تلقائياً في الأرشيف — تقدر ترجعله في أي وقت من زرار "<svg class="ui-ic" aria-hidden="true"><use href="#i-folder"/></svg> الأرشيف" حتى لو عملت تحديث أو ترحيل بعد كده.</div>
       <div id="cardsContainer"></div>
     </div>
 
     <div class="archive-screen" id="archiveScreen">
       <div class="cards-toolbar">
-        <button class="ghost" id="closeArchiveBtn">⟵ رجوع</button>
+        <button class="ghost" id="closeArchiveBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-back"/></svg> رجوع</button>
         <span style="font-size:13px;color:var(--muted);">كل كشف بيتحفظ تلقائي لما تدوس "تحديث القبض"</span>
       </div>
       <div id="archiveListView">
@@ -702,11 +833,11 @@
       </div>
       <div id="archiveDetailView" style="display:none;">
         <div class="cards-toolbar">
-          <button class="ghost" id="backToArchiveListBtn">⟵ كل الشهور</button>
+          <button class="ghost" id="backToArchiveListBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-back"/></svg> كل الشهور</button>
           <div>
-            <button class="ghost" id="toggleTotalBtn2">🙈 إخفاء الإجمالي</button>
-            <button class="ghost" id="toggleArchiveViewBtn">📋 كشف الترحيلات</button>
-            <button onclick="window.print()">🖨️ طباعة هذا الكشف</button>
+            <button class="ghost" id="toggleTotalBtn2"><svg class="ui-ic" aria-hidden="true"><use href="#i-eyeoff"/></svg> إخفاء الإجمالي</button>
+            <button class="ghost" id="toggleArchiveViewBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-clipboard"/></svg> كشف الترحيلات</button>
+            <button onclick="window.print()"><svg class="ui-ic" aria-hidden="true"><use href="#i-printer"/></svg> طباعة هذا الكشف</button>
           </div>
         </div>
         <div id="archiveDetailContainer"></div>
@@ -715,8 +846,8 @@
 
     <div class="carry-report-screen" id="carryReportScreen" style="display:none;">
       <div class="cards-toolbar">
-        <button class="ghost" id="closeCarryReportBtn">⟵ رجوع</button>
-        <button onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+        <button class="ghost" id="closeCarryReportBtn"><svg class="ui-ic" aria-hidden="true"><use href="#i-back"/></svg> رجوع</button>
+        <button onclick="window.print()"><svg class="ui-ic" aria-hidden="true"><use href="#i-printer"/></svg> طباعة / حفظ PDF</button>
       </div>
       <div id="carryReportContainer"></div>
     </div>
@@ -893,6 +1024,35 @@ function officialHoursForDate(dateKey){
 }
 
 // ===== Time helpers =====
+// ===== أيقونات وحركة (شكل بس، ملهاش علاقة بالحسابات) =====
+function uiIcon(n){ return '<svg class="ui-ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+const animTimers = new WeakMap();
+function animateIn(el){
+  if(!el) return;
+  clearTimeout(animTimers.get(el));
+  el.classList.remove('anim-in');
+  void el.offsetWidth;
+  el.classList.add('anim-in');
+  animTimers.set(el, setTimeout(() => el.classList.remove('anim-in'), 1100));
+}
+function setBusy(sel, on){
+  const b = document.querySelector(sel);
+  if(!b) return;
+  b.disabled = on;
+  b.classList.toggle('busy', on);
+}
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.topbtns button, .att-apply-btn, .cards-toolbar button, .add-worker, #googleSignInBtn');
+  if(!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2;
+  const dot = document.createElement('span');
+  dot.className = 'ripple';
+  dot.style.cssText = 'width:' + size + 'px;height:' + size + 'px;left:' + (e.clientX - r.left - size/2) + 'px;top:' + (e.clientY - r.top - size/2) + 'px';
+  b.appendChild(dot);
+  setTimeout(() => dot.remove(), 600);
+});
+document.querySelector('#agLogo').src = document.querySelector('.brand img').src;
+
 function pad2(n){ return String(n).padStart(2,'0'); }
 function todayKey(){
   const d = new Date();
@@ -1169,11 +1329,11 @@ function renderSidebar(){
     div.className = 'worker-item' + (w.id === activeId ? ' active' : '');
     div.innerHTML = `
       <div class="wi-arrows">
-        <button class="arrow" data-dir="up" title="نقل لأعلى" ${idx === 0 ? 'disabled' : ''}>▲</button>
-        <button class="arrow" data-dir="down" title="نقل لأسفل" ${idx === workers.length - 1 ? 'disabled' : ''}>▼</button>
+        <button class="arrow" data-dir="up" title="نقل لأعلى" ${idx === 0 ? 'disabled' : ''}>${uiIcon('up')}</button>
+        <button class="arrow" data-dir="down" title="نقل لأسفل" ${idx === workers.length - 1 ? 'disabled' : ''}>${uiIcon('down')}</button>
       </div>
-      <span class="wi-name">${w.appRegistered ? '🆕 ' : ''}${escapeHtml(w.name || 'بدون اسم')}</span>
-      <span class="del" title="حذف">✕</span>`;
+      <span class="wi-name">${w.appRegistered ? '<span class="badge-new">جديد</span> ' : ''}${escapeHtml(w.name || 'بدون اسم')}</span>
+      <span class="del" title="حذف">${uiIcon('x')}</span>`;
     div.querySelector('.wi-name').onclick = () => { activeId = w.id; currentScreen='form'; attMonthOffset = 0; renderAll(); };
     div.querySelectorAll('.arrow').forEach(btn => {
       btn.onclick = async (e) => {
@@ -1232,8 +1392,8 @@ function renderQuickLog(){
   panel.innerHTML = `
     <div class="ql-box">
       <div class="ql-title">
-        <span>⏱ تسجيل سريع - النهاردة</span>
-        <button class="ql-season" id="seasonToggleBtn">${seasonLabel} ⇄</button>
+        <span>${uiIcon('timer')} تسجيل سريع - النهاردة</span>
+        <button class="ql-season" id="seasonToggleBtn">${seasonLabel} ${uiIcon('swap')}</button>
       </div>
       ${rowsHtml}
     </div>
@@ -1339,7 +1499,7 @@ function renderAttendanceTable(w){
     const d = new Date(key + 'T00:00:00');
     const isThu = d.getDay() === 4;
     const isFri = d.getDay() === 5;
-    const dayLabel = d.getDate() + ' ' + ARABIC_WEEKDAYS[d.getDay()] + (isThu ? ' 🕓' : '') + (isFri ? ' 🕌' : '');
+    const dayLabel = d.getDate() + ' ' + ARABIC_WEEKDAYS[d.getDay()] + (isThu ? ' ' + uiIcon('clock') : '') + (isFri ? ' ' + uiIcon('sun') : '');
     let statusHtml = computeStatusHtml(c, isFri);
     let manualValue = 'auto';
     if(rec.holiday) manualValue = 'holiday';
@@ -1375,16 +1535,16 @@ function renderAttendanceTable(w){
 
   return `
     <div class="att-nav">
-      <button type="button" class="att-nav-btn" id="attPrevMonthBtn">‹ الشهر السابق</button>
+      <button type="button" class="att-nav-btn" id="attPrevMonthBtn">${uiIcon('right')} الشهر السابق</button>
       <b>${monthTitle}${attMonthOffset === 0 ? ' (الحالي)' : ''}</b>
-      <button type="button" class="att-nav-btn" id="attNextMonthBtn" ${attMonthOffset >= 0 ? 'disabled' : ''}>الشهر التالي ›</button>
+      <button type="button" class="att-nav-btn" id="attNextMonthBtn" ${attMonthOffset >= 0 ? 'disabled' : ''}>الشهر التالي ${uiIcon('left')}</button>
     </div>
     <div class="hint" style="margin-bottom:10px;">
-      التوقيت الرسمي الحالي: ${settings.season === 'winter' ? 'شتوي — دخول 8ص، انصراف 5م' : 'صيفي — دخول 9ص، انصراف 6م'} (يوم الخميس 🕓 مختصر: انصراف ${settings.season === 'winter' ? '3م' : '4م'}) — سماحية تأخير 15 دقيقة.
+      التوقيت الرسمي الحالي: ${settings.season === 'winter' ? 'شتوي — دخول 8ص، انصراف 5م' : 'صيفي — دخول 9ص، انصراف 6م'} (يوم الخميس ${uiIcon('clock')} مختصر: انصراف ${settings.season === 'winter' ? '3م' : '4م'}) — سماحية تأخير 15 دقيقة.
       تقدر تغيّر التوقيت من لوحة "تسجيل سريع" في القائمة الجانبية.<br>
       عمود "الحالة اليدوية": لو مسجّلتش حضور/انصراف لعامل والبرنامج حطّه غياب غلط، اختار "حاضر (يدوي)" وهيتشال الغياب فوراً — وبالعكس لو عايز تحط غياب بإيدك اختار "غياب (يدوي)".<br>
-      🕌 يوم الجمعة "راحة أسبوعية" تلقائية (مش إجازة رسمية بأجر) — مش بتتحسب غياب ولا تأخير ومش بتضيف فلوس زيادة. لو العامل اشتغل فعلاً يوم جمعة، سجّل له حضور/انصراف عادي وكل وقت شغله هيتحسب "إضافي" بالكامل من غير أي حساب تأخير.<br>
-      🌙 عمود "خصم يدوي (ساعة)": لو العامل شغال وردية مختلفة عن الرسمية (مثلاً مسائي أو سهر)، البرنامج ممكن يحسبله تأخير غلط لأنه بيقارن بالدوام الرسمي بس. اكتب هنا بنفسك عدد ساعات الخصم الصح (أو 0 لو مفيش خصم خالص)، وهيتجاهل الحساب التلقائي للتأخير/المغادرة المبكرة ليوم ده بس. سيب الخانة فاضية عشان يرجع للحساب التلقائي تاني.
+      ${uiIcon('sun')} يوم الجمعة "راحة أسبوعية" تلقائية (مش إجازة رسمية بأجر) — مش بتتحسب غياب ولا تأخير ومش بتضيف فلوس زيادة. لو العامل اشتغل فعلاً يوم جمعة، سجّل له حضور/انصراف عادي وكل وقت شغله هيتحسب "إضافي" بالكامل من غير أي حساب تأخير.<br>
+      ${uiIcon('moon')} عمود "خصم يدوي (ساعة)": لو العامل شغال وردية مختلفة عن الرسمية (مثلاً مسائي أو سهر)، البرنامج ممكن يحسبله تأخير غلط لأنه بيقارن بالدوام الرسمي بس. اكتب هنا بنفسك عدد ساعات الخصم الصح (أو 0 لو مفيش خصم خالص)، وهيتجاهل الحساب التلقائي للتأخير/المغادرة المبكرة ليوم ده بس. سيب الخانة فاضية عشان يرجع للحساب التلقائي تاني.
     </div>
     <div class="att-table-wrap">
       <table class="att-table">
@@ -1399,12 +1559,13 @@ function renderAttendanceTable(w){
       <span>منها مغادرة مبكرة: <b id="attSummaryEarly">${fmt(att.totalEarlyLeaveHours)} ساعة</b></span>
     </div>
     <button type="button" class="att-apply-btn" id="attApplyBtn">
-      📥 تطبيق أرقام ${monthTitle} على حساب المرتب (يستبدل خانات التأخير/الإضافي/الغياب اليدوية)
+      ${uiIcon('apply')} تطبيق أرقام ${monthTitle} على حساب المرتب (يستبدل خانات التأخير/الإضافي/الغياب اليدوية)
     </button>
-    ${attMonthOffset !== 0 ? '<div class="hint" style="margin-top:8px;">⚠️ إنت واقف على شهر غير الشهر الحالي — التطبيق هيحسب أرقام هذا الشهر (' + monthTitle + ') ويحطها في خانات التأخير/الإضافي/الغياب بتاعة العامل. لو محتاج تطبّق الشهر الحالي، ارجع له من "الشهر التالي ›" الأول.</div>' : ''}
+    ${attMonthOffset !== 0 ? '<div class="hint" style="margin-top:8px;">' + uiIcon('alert') + ' إنت واقف على شهر غير الشهر الحالي — التطبيق هيحسب أرقام هذا الشهر (' + monthTitle + ') ويحطها في خانات التأخير/الإضافي/الغياب بتاعة العامل. لو محتاج تطبّق الشهر الحالي، ارجع له من "الشهر التالي ›" الأول.</div>' : ''}
   `;
 }
 
+const shownTotals = {};
 function renderForm(){
   const container = $('#formScreen');
   const w = workers.find(x => x.id === activeId);
@@ -1417,12 +1578,12 @@ function renderForm(){
   container.innerHTML = `
     <div class="card">
       <input class="name-input" id="f_name" value="${escapeHtml(w.name)}" placeholder="اسم العامل">
-      ${w.appRegistered ? `<div class="hint" style="color:var(--warn,#C0392B); margin-top:6px;">⚠️ العامل ده سجل نفسه من التطبيق — راجع بياناته وحط مرتبه</div>` : ''}
+      ${w.appRegistered ? `<div class="hint" style="color:var(--warn,#C0392B); margin-top:6px;">${uiIcon('alert')} العامل ده سجل نفسه من التطبيق — راجع بياناته وحط مرتبه</div>` : ''}
       <div class="row" style="margin-top:14px;">
         <div>
           <label>الرقم القومي</label>
           <input type="text" inputmode="numeric" maxlength="14" id="f_nationalId" value="${escapeHtml(w.nationalId || '')}" placeholder="14 رقم" dir="ltr">
-          <div id="idSaveState" class="hint" style="margin-top:4px;min-height:16px;">${workerEmail(w.nationalId) ? '<span style="color:var(--good)">✓ الرقم محفوظ</span>' : ''}</div>
+          <div id="idSaveState" class="hint" style="margin-top:4px;min-height:16px;">${workerEmail(w.nationalId) ? '<span style="color:var(--good)">' + uiIcon('check') + ' الرقم محفوظ</span>' : ''}</div>
         </div>
         <div>
           <label>رقم الموبايل</label>
@@ -1432,7 +1593,7 @@ function renderForm(){
       <div class="row" style="margin-top:14px;">
         <div>
           <label>دخول العامل لكشف قبضه (بالرقم القومي + كلمة سر)</label>
-          <button type="button" id="mkAccBtn" class="att-nav-btn" style="width:100%;padding:10px;">🔑 إنشاء حساب دخول للعامل</button>
+          <button type="button" id="mkAccBtn" class="att-nav-btn" style="width:100%;padding:10px;">${uiIcon('key')} إنشاء حساب دخول للعامل</button>
           <div class="hint">اكتب الرقم القومي (14 رقم) الأول، وبعدها اكتب كلمة السر اللي هتديهاله.</div>
         </div>
       </div>
@@ -1499,7 +1660,7 @@ function renderForm(){
             <div class="advance-entry">
               <span class="ae-date">${escapeHtml(fmtDateShort(e.date))}</span>
               <span class="ae-amount">${fmt(parseFloat(e.amount) || 0)} ج</span>
-              <button type="button" class="ae-del" data-id="${e.id}" title="حذف السلفة دي نهائيًا">🗑 حذف</button>
+              <button type="button" class="ae-del" data-id="${e.id}" title="حذف السلفة دي نهائيًا">${uiIcon('trash')} حذف</button>
             </div>`).join('')}
       </div>
       <div class="hint" style="margin-top:8px;">السلف بتفضل مسجلة زي ما هي ومتتمسحش لوحدها أبدًا (حتى مع تحديث القبض أو الترحيل) — إنت بس اللي تقدر تمسحها بإيدك من زرار "حذف" جنب كل سلفة.</div>
@@ -1588,12 +1749,18 @@ function renderForm(){
     const ok = await saveWorker(w, { allowClear: true });
     if(st){
       if(ok === false) st.innerHTML = '<span style="color:var(--warn)">تعذر الحفظ في السحابة — اتأكد من الإنترنت وإنك مسجل دخول</span>';
-      else if(workerEmail(w.nationalId)) st.innerHTML = '<span style="color:var(--good)">✓ الرقم محفوظ</span>';
+      else if(workerEmail(w.nationalId)) st.innerHTML = '<span style="color:var(--good)">' + uiIcon('check') + ' الرقم محفوظ</span>';
       else st.innerHTML = w.nationalId ? '<span style="color:var(--muted)">كمّل لحد 14 رقم</span>' : '';
     }
     renderSidebar();
   });
   bind('#f_phone', 'phone');
+  const totalEl = document.querySelector('#formScreen .total-box b');
+  if(totalEl){
+    const prevTotal = shownTotals[w.id];
+    if(prevTotal !== undefined && prevTotal !== totalEl.textContent) totalEl.classList.add('bump');
+    shownTotals[w.id] = totalEl.textContent;
+  }
   $('#mkAccBtn').addEventListener('click', async () => {
     const em = workerEmail(w.nationalId);
     if(!em){ alert('اكتب الرقم القومي (14 رقم) للعامل الأول.'); return; }
@@ -1731,7 +1898,8 @@ function renderForm(){
       const targetOffset = attMonthOffset;
       const targetBase = targetMonthBase(targetOffset);
       const targetLabel = MONTH_NAMES[targetBase.getMonth()] + ' ' + targetBase.getFullYear();
-      if(!confirm('هيتم تطبيق أرقام شهر ' + targetLabel + ' على خانات التأخير/الإضافي/الغياب لهذا العامل. متأكد؟')) return;
+      const mismatch = monthKeyOf(targetBase) !== payMonthKey ? 'تنبيه: شهر القبض المختار فوق هو "' + monthLabelFor(payMonthKey) + '".\n\n' : '';
+      if(!confirm(mismatch + 'هيتم تطبيق أرقام شهر ' + targetLabel + ' على خانات التأخير/الإضافي/الغياب لهذا العامل. متأكد؟')) return;
       const att = computeMonthlyAttendance(w, targetOffset);
       w.overtimeText = att.totalOTHours > 0 ? hoursToHM(att.totalOTHours) : '';
       w.lateText = att.totalLateHours > 0 ? hoursToHM(att.totalLateHours) : '';
@@ -1771,6 +1939,7 @@ let currentScreen = 'form'; // 'form' | 'cards' | 'archive' | 'carryReport'
 let currentArchiveData = null; // نسخة الأرشيف المفتوحة حالياً (لو موجودة)
 let archiveDetailMode = 'cards'; // 'cards' | 'carry' — شكل عرض الأرشيف المفتوح
 
+let lastView = '';
 function renderAll(){
   renderSidebar();
   $('#formScreen').style.display = 'none';
@@ -1793,6 +1962,8 @@ function renderAll(){
     $('#formScreen').style.display = 'block';
     renderForm();
   }
+  const view = currentScreen + (currentScreen === 'form' ? ':' + activeId : '');
+  if(view !== lastView){ lastView = view; animateIn($('#' + currentScreen + 'Screen')); }
 }
 
 // بنحدد هل العامل ده "مضاف" لكشف الترحيلات ولا لأ:
@@ -1845,7 +2016,7 @@ function renderCarryReport(){
   const rowsHtml = listed.map(w => {
     const r = computeWorker(w);
     return `<tr data-worker-id="${w.id}">
-      <td class="no-print"><button type="button" class="cr-del-row" title="حذف من الكشف">✕</button></td>
+      <td class="no-print"><button type="button" class="cr-del-row" title="حذف من الكشف">${uiIcon('x')}</button></td>
       <td>${escapeHtml(w.name || 'بدون اسم')}</td>
       <td class="cr-readonly" data-cell="prev">${fmt(r.carryPrev)} ج</td>
       <td><input type="text" inputmode="decimal" class="cr-input" dir="ltr" data-field="carryNew" value="${w.carryNew !== undefined ? w.carryNew : 0}" placeholder="0"></td>
@@ -1861,10 +2032,10 @@ function renderCarryReport(){
     <div class="carry-report-page">
       <h2>كشف الترحيلات (مبالغ مؤجلة على العمال)</h2>
       <div class="cr-sub">${escapeHtml($('#monthLabel').textContent || '')} — تاريخ الطباعة: ${new Date().toLocaleDateString('ar-EG')}</div>
-      <div class="cr-hint no-print">تقدر تحذف أي عامل معندوش ترحيلات من الكشف بزرار ✕، وتضيف أي حد تاني من القايمة تحت. اللي تكتبه في "مبلغ جديد" أو "المخصوم" بيتحفظ لوحده.</div>
+      <div class="cr-hint no-print">تقدر تحذف أي عامل معندوش ترحيلات من الكشف بزرار ${uiIcon('x')}، وتضيف أي حد تاني من القايمة تحت. اللي تكتبه في "مبلغ جديد" أو "المخصوم" بيتحفظ لوحده.</div>
       <div class="cr-add-row no-print">
         <select id="carryAddSelect">
-          <option value="">${notListed.length ? '➕ اختار عامل تضيفه للكشف...' : 'كل العمال مضافين بالفعل'}</option>
+          <option value="">${notListed.length ? 'اختار عامل تضيفه للكشف...' : 'كل العمال مضافين بالفعل'}</option>
           ${optionsHtml}
         </select>
       </div>
@@ -2025,14 +2196,36 @@ function renderCards(){
 // ===== Archive (monthly snapshots) =====
 const MONTH_NAMES = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
-function currentMonthKey(){
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+// ===== شهر القبض =====
+// من يوم 1 لـ 15 في الشهر بنفترض إنك بتقبّض الشهر اللي فات، ومن 16 لآخر الشهر
+// بنفترض الشهر الحالي. وتقدر تغيّره بإيدك من القايمة اللي فوق.
+const PREV_MONTH_UNTIL_DAY = 15;
+
+function monthKeyOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1); }
+function monthLabelFor(key){
+  const [y, m] = key.split('-').map(Number);
+  return 'كشف شهر ' + MONTH_NAMES[m-1] + ' ' + y;
 }
-function currentMonthLabel(){
-  const d = new Date();
-  return 'كشف شهر ' + MONTH_NAMES[d.getMonth()] + ' ' + d.getFullYear();
+function monthOffsetOf(key){
+  const [y, m] = key.split('-').map(Number), now = new Date();
+  return (y - now.getFullYear()) * 12 + (m - 1 - now.getMonth());
 }
+function defaultPayMonthKey(){
+  return monthKeyOf(targetMonthBase(new Date().getDate() <= PREV_MONTH_UNTIL_DAY ? -1 : 0));
+}
+let payMonthKey = null;
+
+// قراءة بترمي خطأ لو الاتصال فشل (storeGet العادية بترجع null، فممكن نفتكر
+// إن مفيش كشف محفوظ ونكتب فوقه بالغلط).
+async function storeGetStrict(key){
+  if(firestoreDb && currentUid){
+    const doc = await fsDocRef(key).get();
+    return doc.exists ? doc.data().value : null;
+  }
+  return localStorage.getItem('payroll:' + key);
+}
+function savedAtText(ts){ return ts ? new Date(ts).toLocaleString('ar-EG') : 'غير معروف'; }
+function sameDay(a, b){ return new Date(a).toDateString() === new Date(b).toDateString(); }
 
 async function getArchiveIndex(){
   try{
@@ -2041,17 +2234,120 @@ async function getArchiveIndex(){
   }catch(e){ return []; }
 }
 
-async function saveArchiveForCurrentMonth(){
-  if(workers.length === 0) return;
-  const key = currentMonthKey();
-  const label = currentMonthLabel();
-  const snapshot = workers.map(w => ({ ...w, computed: computeWorker(w) }));
-  await storeSet('archive:' + key, JSON.stringify({ id: key, label, savedAt: Date.now(), workers: snapshot }));
-  let index = await getArchiveIndex();
-  if(!index.includes(key)){
-    index.push(key);
-    await storeSet('archives-list', JSON.stringify(index));
+// بترجع true لو الكشف اتحفظ فعلاً. closing = true لما يكون الحفظ جزء من الترحيل.
+async function saveArchiveForPayMonth(closing){
+  if(workers.length === 0) return false;
+  const key = payMonthKey;
+  const label = monthLabelFor(key);
+  let old, index;
+  try{
+    const raw = await storeGetStrict('archive:' + key);
+    old = raw ? JSON.parse(raw) : null;
+    const rawIndex = await storeGetStrict('archives-list');
+    index = rawIndex ? JSON.parse(rawIndex) : [];
+  }catch(e){
+    console.error(e);
+    alert('تعذر قراءة الأرشيف، فمفيش حاجة اتحفظت. راجع الاتصال وحاول تاني.');
+    return false;
   }
+  if(old && old.closed){
+    if(!confirm('تنبيه: "' + label + '" اترحّل خلاص قبل كده.\nلو كملت، الكشف المحفوظ هيتمسح ويتحط مكانه الأرقام الحالية (اللي اتصفرت بعد الترحيل).\nلو بتقبّض شهر تاني دوس "إلغاء" وغيّر "شهر القبض" من فوق.\n\nمتأكد إنك عايز تستبدله؟')) return false;
+  } else if(old && !sameDay(old.savedAt, Date.now())){
+    if(!confirm('تنبيه: فيه "' + label + '" محفوظ قبل كده (آخر حفظ: ' + savedAtText(old.savedAt) + ').\nلو ده في الحقيقة قبض شهر تاني اتسجل بالاسم ده، دوس "إلغاء" وغيّر اسمه من الأرشيف الأول.\n\nتستبدله بالأرقام الحالية؟')) return false;
+  }
+  const snapshot = workers.map(w => ({ ...w, computed: computeWorker(w) }));
+  const data = { id: key, label, savedAt: Date.now(), closed: !!(closing || (old && old.closed)), workers: snapshot };
+  let ok = await storeSet('archive:' + key, JSON.stringify(data));
+  if(ok && !index.includes(key)){
+    index.push(key);
+    ok = await storeSet('archives-list', JSON.stringify(index));
+  }
+  if(!ok) alert('تعذر حفظ الكشف في الأرشيف. راجع الاتصال وحاول تاني.');
+  return ok;
+}
+
+// تغيير شهر كشف محفوظ (ومعاه القبض المرسل للعمال بنفس الشهر). الأرقام نفسها مش بتتغير.
+async function renameArchiveMonth(oldKey, newKey){
+  const oldLabel = monthLabelFor(oldKey), newLabel = monthLabelFor(newKey);
+  let data, index, sent;
+  try{
+    const raw = await storeGetStrict('archive:' + oldKey);
+    if(!raw){ alert('تعذر فتح الكشف.'); return false; }
+    data = JSON.parse(raw);
+    if(await storeGetStrict('archive:' + newKey)){
+      alert('فيه كشف محفوظ بالفعل باسم "' + newLabel + '".\nغيّر اسمه الأول أو احذفه، وبعدين جرّب تاني.');
+      return false;
+    }
+    const rawIndex = await storeGetStrict('archives-list');
+    index = rawIndex ? JSON.parse(rawIndex) : [];
+    const slips = firestoreDb.collection('payslips');
+    if(!(await slips.where('month', '==', newKey).get()).empty){
+      alert('فيه قبض مبعوت للعمال بالفعل باسم "' + newLabel + '".\nامسحه من "القبض المرسل" الأول لو هو غلط، وبعدين جرّب تاني.');
+      return false;
+    }
+    sent = (await slips.where('month', '==', oldKey).get()).docs;
+  }catch(e){
+    console.error(e);
+    alert('تعذر قراءة البيانات، فمفيش حاجة اتغيرت. راجع الاتصال وحاول تاني.');
+    return false;
+  }
+  if(!confirm('هيتغير "' + oldLabel + '" ويبقى "' + newLabel + '".\nالأرقام هتفضل زي ما هي.' + (sent.length ? '\nوكمان ' + sent.length + ' قبض مبعوت للعمال هيتنقلوا للشهر الجديد.' : '') + '\nمتأكد؟')) return false;
+
+  data.id = newKey;
+  data.label = newLabel;
+  if(!(await storeSet('archive:' + newKey, JSON.stringify(data)))){ alert('تعذر الحفظ، مفيش حاجة اتغيرت.'); return false; }
+  try{
+    if(sent.length){
+      const batch = firestoreDb.batch();
+      sent.forEach(d => {
+        const p = d.data();
+        const w = data.workers.find(x => x.id === p.workerId);
+        const hasDays = w && Object.keys(w.dailyLog || {}).some(k => k.startsWith(newKey + '-'));
+        batch.set(firestoreDb.collection('payslips').doc(newKey + '_' + p.workerId),
+          { ...p, month: newKey, label: newLabel, att: hasDays ? attForMonth(w, newKey) : {} });
+        batch.delete(d.ref);
+      });
+      await batch.commit();
+    }
+  }catch(e){
+    console.error(e);
+    await storeDelete('archive:' + newKey);
+    alert('تعذر نقل القبض المرسل للعمال، فمفيش حاجة اتغيرت. حاول تاني.');
+    return false;
+  }
+  index = index.filter(k => k !== oldKey && k !== newKey);
+  index.push(newKey);
+  if(!(await storeSet('archives-list', JSON.stringify(index)))){ alert('تعذر تحديث قايمة الأرشيف. حاول تاني.'); return false; }
+  await storeDelete('archive:' + oldKey);
+  alert('تم تغيير الاسم إلى "' + newLabel + '".');
+  return true;
+}
+
+function openRenameArchive(key){
+  const ov = document.createElement('div');
+  ov.className = 'ov';
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(13,23,64,.6);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px';
+  let options = '';
+  for(let off = 0; off >= -24; off--){
+    const k = monthKeyOf(targetMonthBase(off));
+    if(k !== key) options += '<option value="' + k + '">' + monthLabelFor(k) + '</option>';
+  }
+  ov.innerHTML = '<div style="background:#fff;border-radius:14px;padding:20px;max-width:420px;width:100%"><h3 style="margin:0 0 6px;color:var(--navy)">تغيير شهر الكشف</h3><div class="hint" style="margin-bottom:12px">' + escapeHtml(monthLabelFor(key)) + ' ← اختار الشهر الصح:</div>' +
+    '<select style="width:100%;padding:8px;font-family:inherit;font-size:14px;margin-bottom:12px">' + options + '</select>' +
+    '<button type="button" class="att-nav-btn" data-act="ok">تغيير</button> <button type="button" class="att-nav-btn" data-act="cancel">إلغاء</button></div>';
+  const sel = ov.querySelector('select');
+  const prev = new Date(Number(key.slice(0, 4)), Number(key.slice(5)) - 2, 1);
+  if(sel.querySelector('option[value="' + monthKeyOf(prev) + '"]')) sel.value = monthKeyOf(prev);
+  ov.onclick = async (e) => {
+    const act = e.target.dataset.act;
+    if(e.target === ov || act === 'cancel'){ ov.remove(); return; }
+    if(act !== 'ok') return;
+    e.target.disabled = true;
+    const done = await renameArchiveMonth(key, sel.value);
+    ov.remove();
+    if(done) renderArchiveGrid();
+  };
+  document.body.appendChild(ov);
 }
 
 // حضور شهر قديم يوم بيوم من نسخة الأرشيف (فاضي لو النسخة مفيهاش حضور يومي)
@@ -2073,7 +2369,6 @@ function attForMonth(w, monthKey){
 
 // إرسال شهر محفوظ في الأرشيف للعمال (بنفس مفتاح الشهر، فمفيش تكرار)
 async function sendArchiveMonth(key){
-  if(key === currentMonthKey()){ alert('ده الشهر الحالي — ابعته من زرار "📤 إرسال القبض للعمال" فوق عشان يتبعت بآخر بياناته.'); return; }
   const raw = await storeGet('archive:' + key);
   if(!raw){ alert('تعذر فتح الكشف.'); return; }
   const data = JSON.parse(raw);
@@ -2084,7 +2379,7 @@ async function sendArchiveMonth(key){
   const list = data.workers.filter(w => workerEmail(w.nationalId));
   if(!list.length){ alert('مفيش عامل في الكشف ده رقمه القومي مكتوب صح (14 رقم).'); return; }
   const skipped = data.workers.length - list.length;
-  if(!confirm('هتبعت "' + data.label + '" لـ ' + list.length + ' عامل، وهيظهر عند كل واحد في شهوره السابقة.' + (skipped ? '\n(' + skipped + ' عامل من غير رقم قومي صحيح مش هيتبعتلهم)' : '') + '\nمتأكد؟')) return;
+  if(!confirm('هتبعت "' + data.label + '" (النسخة المحفوظة في الأرشيف) لـ ' + list.length + ' عامل.' + (skipped ? '\n(' + skipped + ' عامل من غير رقم قومي صحيح مش هيتبعتلهم)' : '') + '\nمتأكد؟')) return;
   const pick = ['salary','joinDay','workedDays','baseSalary','overtimeHours','overtimeAmount','holidayDays','holidayAmount','lateHours','lateAmount','countedAbsentDays','absentAmount','advance','discount','carryPrev','carryNew','carryDeduct','carryRemaining','total'];
   let ok = 0;
   for(const w of list){
@@ -2119,7 +2414,9 @@ async function renderArchiveGrid(){
       const data = JSON.parse(raw);
       const box = document.createElement('div');
       box.className = 'archive-box';
-      box.innerHTML = `<span class="arc-del" title="حذف الكشف">✕</span><div class="ic">📋</div><div class="lbl">${escapeHtml(data.label)}</div><div class="cnt">${data.workers.length} عامل</div><button type="button" class="arc-send" style="margin-top:8px;background:#f3941e;color:#1c1300;border:none;border-radius:8px;padding:6px 10px;font-weight:bold;font-size:12px;cursor:pointer">📤 إرسال للعمال</button>`;
+      box.innerHTML = `<span class="arc-del" title="حذف الكشف">${uiIcon('x')}</span><div class="ic">${uiIcon('clipboard')}</div><div class="lbl">${escapeHtml(data.label)}</div><div class="cnt">${data.workers.length} عامل</div><button type="button" class="arc-send" style="margin-top:8px;background:#f3941e;color:#1c1300;border:none;border-radius:8px;padding:6px 10px;font-weight:bold;font-size:12px;cursor:pointer">${uiIcon('send')} إرسال للعمال</button>`;
+      box.insertAdjacentHTML('beforeend', '<button type="button" class="att-nav-btn arc-rename" style="display:block;margin:8px auto 0;">' + uiIcon('edit') + ' تغيير الشهر</button>');
+      box.querySelector('.arc-rename').onclick = (e) => { e.stopPropagation(); openRenameArchive(key); };
       box.querySelector('.arc-send').onclick = (e) => { e.stopPropagation(); sendArchiveMonth(key); };
       box.querySelector('.arc-del').onclick = (e) => {
         e.stopPropagation();
@@ -2157,9 +2454,10 @@ async function openArchive(key){
   archiveDetailMode = 'cards';
   $('#archiveListView').style.display = 'none';
   $('#archiveDetailView').style.display = 'block';
-  $('#toggleArchiveViewBtn').textContent = '📋 كشف الترحيلات';
+  $('#toggleArchiveViewBtn').innerHTML = uiIcon('clipboard') + ' كشف الترحيلات';
   buildCardsInto($('#archiveDetailContainer'), data.workers, data.label);
   applyTotalVisibility();
+  animateIn($('#archiveDetailView'));
 }
 
 // بيبني جدول كشف ترحيلات للقراءة بس (مش قابل للتعديل) من نسخة أرشيف قديمة،
@@ -2232,11 +2530,11 @@ $('#toggleArchiveViewBtn').addEventListener('click', () => {
   if(!currentArchiveData) return;
   if(archiveDetailMode === 'cards'){
     archiveDetailMode = 'carry';
-    $('#toggleArchiveViewBtn').textContent = '🗂️ عرض الكروت';
+    $('#toggleArchiveViewBtn').innerHTML = uiIcon('grid') + ' عرض الكروت';
     renderArchiveCarryTable(currentArchiveData);
   } else {
     archiveDetailMode = 'cards';
-    $('#toggleArchiveViewBtn').textContent = '📋 كشف الترحيلات';
+    $('#toggleArchiveViewBtn').innerHTML = uiIcon('clipboard') + ' كشف الترحيلات';
     buildCardsInto($('#archiveDetailContainer'), currentArchiveData.workers, currentArchiveData.label);
     applyTotalVisibility();
   }
@@ -2253,10 +2551,13 @@ $('#addWorkerBtn').addEventListener('click', async () => {
 });
 
 $('#rolloverBtn').addEventListener('click', async () => {
-  if(!confirm('هل تريد ترحيل الأرصدة المتبقية لكل العمال للشهر الجديد؟ سيتم تصفير الإضافي والتأخير والغياب والخصومات، وترحيل أي رصيد متبقي فقط. (السلف مش بتتصفر أبدًا هنا — بتفضل زي ما هي لحد ما تمسحها بإيدك)')) return;
+  if(!confirm('هتقفل "' + monthLabelFor(payMonthKey) + '".\n\nهل تريد ترحيل الأرصدة المتبقية لكل العمال للشهر الجديد؟ سيتم تصفير الإضافي والتأخير والغياب والخصومات، وترحيل أي رصيد متبقي فقط. (السلف مش بتتصفر أبدًا هنا — بتفضل زي ما هي لحد ما تمسحها بإيدك)')) return;
   // بنحفظ نسخة أرشيف كاملة من بيانات الشهر ده (فيها كل أرقام الترحيل الحالية)
   // قبل ما نصفّر أي حاجة، عشان الأرقام القديمة متتمسحش خالص وتفضل موجودة في الأرشيف.
-  await saveArchiveForCurrentMonth();
+  // لو الحفظ فشل أو اتلغى، مفيش أي حاجة بتتصفر.
+  setBusy('#rolloverBtn', true);
+  try{
+  if(!(await saveArchiveForPayMonth(true))){ alert('تم إلغاء الترحيل، ومفيش أي أرقام اتصفرت.'); return; }
   for(const w of workers){
     const r = computeWorker(w);
     w.carryPrev = r.carryRemaining;
@@ -2272,11 +2573,16 @@ $('#rolloverBtn').addEventListener('click', async () => {
     await saveWorker(w);
   }
   renderAll();
-  alert('تم حفظ أرشيف الشهر الحالي، وترحيل الأرصدة بنجاح، وتصفير بيانات الشهر السابق. (السلف باقية زي ما هي)');
+  alert('تم حفظ أرشيف ' + monthLabelFor(payMonthKey) + '، وترحيل الأرصدة بنجاح، وتصفير بيانات الشهر السابق. (السلف باقية زي ما هي)');
+  } finally{ setBusy('#rolloverBtn', false); }
 });
 
 $('#updateBtn').addEventListener('click', async () => {
-  await saveArchiveForCurrentMonth();
+  let saved = false;
+  setBusy('#updateBtn', true);
+  try{ saved = await saveArchiveForPayMonth(false); }
+  finally{ setBusy('#updateBtn', false); }
+  $('#savedBanner').style.display = saved ? '' : 'none';
   currentScreen = 'cards';
   renderCards();
   renderAll();
@@ -2295,9 +2601,10 @@ async function openSentPanel(){
   }catch(e){ alert('تعذر تحميل القبض المرسل.'); return; }
   let ov = document.getElementById('sentOverlay');
   if(!ov){ ov = document.createElement('div'); ov.id = 'sentOverlay'; document.body.appendChild(ov); }
+  ov.className = 'ov';
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(13,23,64,.6);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px';
   ov.innerHTML = '<div style="background:#fff;border-radius:14px;padding:20px;max-width:520px;width:100%;max-height:80vh;overflow:auto"><h3 style="margin:0 0 6px;color:var(--navy)">القبض المرسل للعمال</h3><div class="hint" style="margin-bottom:12px">الحذف من هنا بيشيل الكشف من عند العامل فورًا. وإعادة الإرسال بتحدّث نفس الكشف من غير ما يتكرر.</div>' +
-    (docs.length ? docs.map(d => { const p = d.data(); return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px"><span>' + escapeHtml(p.name) + ' — ' + escapeHtml(p.label) + '</span><button class="att-nav-btn" data-del="' + d.id + '">🗑️ حذف</button></div>'; }).join('') + '<button class="att-nav-btn" id="sentDelAll" style="margin-top:10px;color:var(--warn)">🗑️ حذف الكل</button>' : '<div class="ql-empty">مفيش قبض مرسل</div>') +
+    (docs.length ? docs.map(d => { const p = d.data(); return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px"><span>' + escapeHtml(p.name) + ' — ' + escapeHtml(p.label) + '</span><button class="att-nav-btn" data-del="' + d.id + '">' + uiIcon('trash') + ' حذف</button></div>'; }).join('') + '<button class="att-nav-btn" id="sentDelAll" style="margin-top:10px;color:var(--warn)">' + uiIcon('trash') + ' حذف الكل</button>' : '<div class="ql-empty">مفيش قبض مرسل</div>') +
     '<button class="att-nav-btn" id="sentClose" style="margin-top:10px">إغلاق</button></div>';
   ov.onclick = async (e) => {
     const t = e.target;
@@ -2323,9 +2630,10 @@ $('#accessLogBtn').addEventListener('click', async () => {
     const snap = await firestoreDb.collection('payroll_access_log').orderBy('at', 'desc').limit(50).get();
     const rows = snap.docs.map(d => d.data());
     const ov = document.createElement('div');
+    ov.className = 'ov';
     ov.style.cssText = 'position:fixed;inset:0;background:rgba(13,23,64,.6);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px';
     ov.innerHTML = '<div style="background:#fff;border-radius:14px;padding:20px;max-width:520px;width:100%;max-height:80vh;overflow:auto"><h3 style="margin:0 0 12px;color:var(--navy)">سجل الدخول (آخر 50)</h3>' +
-      (rows.length ? rows.map(r => '<div style="padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px;direction:ltr;text-align:right">' + (r.allowed ? '✅' : '⛔') + ' ' + escapeHtml(r.email) + ' — ' + new Date(r.at).toLocaleString('ar-EG') + '</div>').join('') : '<div class="ql-empty">مفيش سجل لسه</div>') +
+      (rows.length ? rows.map(r => '<div style="padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px;direction:ltr;text-align:right">' + (r.allowed ? '<span style="color:var(--good)">' + uiIcon('check') + '</span>' : '<span style="color:var(--warn)">' + uiIcon('ban') + '</span>') + ' ' + escapeHtml(r.email) + ' — ' + new Date(r.at).toLocaleString('ar-EG') + '</div>').join('') : '<div class="ql-empty">مفيش سجل لسه</div>') +
       '<button class="att-nav-btn" id="logClose" style="margin-top:12px">إغلاق</button></div>';
     ov.onclick = (e) => { if(e.target === ov || e.target.id === 'logClose') ov.remove(); };
     document.body.appendChild(ov);
@@ -2348,8 +2656,21 @@ $('#sendPayslipsBtn').addEventListener('click', async () => {
   const withEmail = workers.filter(w => workerEmail(w.nationalId));
   const without = workers.length - withEmail.length;
   if(!withEmail.length){ alert('مفيش عامل رقمه القومي مكتوب صح (14 رقم).\nالعمال الناقصين: ' + workers.map(x => x.name || 'بدون اسم').join('، ')); return; }
-  if(!confirm('هتبعت ' + currentMonthLabel() + ' لـ ' + withEmail.length + ' عامل، وكل عامل هيشوف قبضه هو بس.' + (without ? '\n(' + without + ' عامل من غير رقم قومي صحيح مش هيتبعتلهم: ' + workers.filter(x => !workerEmail(x.nationalId)).map(x => x.name || 'بدون اسم').join('، ') + ')' : '') + '\nمتأكد؟')) return;
+  const key = payMonthKey, label = monthLabelFor(key);
+  let warn = '';
+  try{
+    const raw = await storeGetStrict('archive:' + key);
+    if(raw && JSON.parse(raw).closed) warn += 'تنبيه: الشهر ده اترحّل، والأرقام الحالية اتصفرت. لو عايز تبعت قبضه استخدم زرار الإرسال اللي في الأرشيف.\n\n';
+    const before = (await firestoreDb.collection('payslips').where('month', '==', key).get()).docs.map(d => d.data().sentAt || 0);
+    if(before.length && !sameDay(Math.max(...before), Date.now())) warn += 'تنبيه: فيه قبض مبعوت قبل كده باسم الشهر ده (بتاريخ ' + savedAtText(Math.max(...before)) + ') وهيتستبدل.\n\n';
+  }catch(e){
+    console.error(e);
+    alert('تعذر مراجعة الكشوف القديمة، فمتبعتش حاجة. راجع الاتصال وحاول تاني.');
+    return;
+  }
+  if(!confirm(warn + 'هتبعت ' + label + ' لـ ' + withEmail.length + ' عامل، وكل عامل هيشوف قبضه هو بس.' + (without ? '\n(' + without + ' عامل من غير رقم قومي صحيح مش هيتبعتلهم: ' + workers.filter(x => !workerEmail(x.nationalId)).map(x => x.name || 'بدون اسم').join('، ') + ')' : '') + '\nمتأكد؟')) return;
   let ok = 0;
+  setBusy('#sendPayslipsBtn', true);
   for(const w of withEmail){
     const r = computeWorker(w);
     const pick = ['salary','joinDay','workedDays','baseSalary','overtimeHours','overtimeAmount','holidayDays','holidayAmount','lateHours','lateAmount','countedAbsentDays','absentAmount','advance','discount','carryPrev','carryNew','carryDeduct','carryRemaining','total'];
@@ -2358,7 +2679,7 @@ $('#sendPayslipsBtn').addEventListener('click', async () => {
     // حضور الشهر يوم بيوم عشان العامل يشوفه في التقويم
     const att = {};
     try{
-      computeMonthlyAttendance(w, 0).rows.forEach(({key, rec, c}) => {
+      computeMonthlyAttendance(w, monthOffsetOf(key)).rows.forEach(({key, rec, c}) => {
         const late = Math.round((c.lateMinutes || 0) + (c.earlyLeaveMinutes || 0));
         let st = 'p';
         if(c.holiday) st = 'h'; else if(c.weeklyOff) st = 'f'; else if(c.isAbsent) st = 'a'; else if(late > 0) st = 'l';
@@ -2366,13 +2687,14 @@ $('#sendPayslipsBtn').addEventListener('click', async () => {
       });
     }catch(e){ console.error(e); }
     try{
-      await firestoreDb.collection('payslips').doc(currentMonthKey() + '_' + w.id).set({
+      await firestoreDb.collection('payslips').doc(key + '_' + w.id).set({
         email: workerEmail(w.nationalId), workerId: w.id, name: w.name || '',
-        month: currentMonthKey(), label: currentMonthLabel(), sentAt: Date.now(), r: snap, att: att
+        month: key, label: label, sentAt: Date.now(), r: snap, att: att
       });
       ok++;
     }catch(e){ console.error(e); }
   }
+  setBusy('#sendPayslipsBtn', false);
   alert('تم إرسال ' + ok + ' من ' + withEmail.length + ' قبض.' + (ok < withEmail.length ? ' فيه حاجات فشلت، راجع الاتصال والقواعد.' : ''));
 });
 
@@ -2415,20 +2737,35 @@ function applyTotalVisibility(){
   document.querySelectorAll('.grand-total').forEach(el => {
     el.classList.toggle('gt-hidden', totalHidden);
   });
-  const label = totalHidden ? '👁️ إظهار الإجمالي' : '🙈 إخفاء الإجمالي';
-  const b1 = $('#toggleTotalBtn'); if(b1) b1.innerText = label;
-  const b2 = $('#toggleTotalBtn2'); if(b2) b2.innerText = label;
+  const label = totalHidden ? uiIcon('eye') + ' إظهار الإجمالي' : uiIcon('eyeoff') + ' إخفاء الإجمالي';
+  const b1 = $('#toggleTotalBtn'); if(b1) b1.innerHTML = label;
+  const b2 = $('#toggleTotalBtn2'); if(b2) b2.innerHTML = label;
 }
 $('#toggleTotalBtn').addEventListener('click', () => { totalHidden = !totalHidden; applyTotalVisibility(); });
 $('#toggleTotalBtn2').addEventListener('click', () => { totalHidden = !totalHidden; applyTotalVisibility(); });
 
 function setMonthLabel(){
-  const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  const d = new Date();
-  $('#monthLabel').innerText = 'كشف شهر ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  $('#monthLabel').innerText = monthLabelFor(payMonthKey);
+}
+function initPayMonth(){
+  payMonthKey = defaultPayMonthKey();
+  const sel = $('#payMonthSelect');
+  sel.innerHTML = '';
+  for(let off = 0; off >= -12; off--){
+    const k = monthKeyOf(targetMonthBase(off));
+    sel.add(new Option(monthLabelFor(k).replace('كشف شهر ', ''), k));
+  }
+  sel.value = payMonthKey;
+  sel.onchange = () => {
+    payMonthKey = sel.value;
+    setMonthLabel();
+    if(currentScreen === 'cards') currentScreen = 'form';
+    renderAll();
+  };
 }
 
 function startApp(){
+  initPayMonth();
   setMonthLabel();
   loadAll();
 }
